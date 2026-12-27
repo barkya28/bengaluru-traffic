@@ -47,6 +47,23 @@ def test_average_counts_time_spent_on_unfinished_trips(line, departures):
     assert summary["finished_pct"] == 100 * (n - 1) / n
 
 
+def test_queued_trips_respect_simulation_end(line):
+    # Three cars reach the queue together. The first two exit at/before 11:30;
+    # the last would exit one headway after the simulation ends.
+    free_flow = line.t0[0] * 3600
+    headway = 5 * 3600 / line.cap[0]
+    departure = sim3d.END_S - free_flow - headway
+    a = agents([0] * 3, [1] * 3, [departure] * 3)
+    sim = sim3d.simulate(line, a, "habitual")
+    assert sim["arrive"][0] == pytest.approx(sim3d.END_S - headway)
+    assert sim["arrive"][1] == pytest.approx(sim3d.END_S)
+    assert np.isnan(sim["arrive"][2])
+
+    summary = sim3d.summarise(line, a, sim)
+    assert summary["finished_pct"] == pytest.approx(200 / 3)
+    assert summary["avg_trip_min"] == pytest.approx((free_flow + 2 * headway / 3) / 60)
+
+
 def test_link_releases_one_vehicle_per_headway(line):
     # 10 vehicles of 5 PCU leave together onto a 500 PCU/h link: one every 36 s.
     a = agents([0] * 10, [1] * 10, [0] * 10, pcu=5)

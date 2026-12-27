@@ -163,7 +163,8 @@ def simulate(net, agents, rule):
             trav[entered, e] += out - ts[-1]
             ts.append(out)
             if k + 1 == len(p):
-                arrive[a] = out
+                if out <= END_S:
+                    arrive[a] = out
                 continue
             nb = int(out // BIN_S)
             if nb < n_bins:
