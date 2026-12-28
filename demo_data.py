@@ -22,7 +22,7 @@ Usage:
 
 import argparse
 import csv
-import os
+from pathlib import Path
 import random
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
@@ -146,7 +146,7 @@ def main():
         rows.append([t.isoformat(), direction, order, name, round(dist), round(dur),
                      round(dist / (FREE_FLOW_KMPH / 3.6)), rain_at(t)] + rain_fc + bench)
 
-    os.makedirs(os.path.dirname(args.out), exist_ok=True)
+    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     with open(args.out, "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(CSV_FIELDS)
