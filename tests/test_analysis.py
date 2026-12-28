@@ -406,4 +406,3 @@ def test_fetch_weather_reports_missing_data_file(tmp_path, monkeypatch):
         fetch_weather.main()
 
     assert exc_info.value.code == f"No data at {missing}. Run collector.py or demo_data.py first."
-    assert f"No data at {missing}" in capsys.readouterr().err
