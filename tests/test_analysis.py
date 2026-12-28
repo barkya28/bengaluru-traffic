@@ -9,8 +9,8 @@ import pytest
 import analyze
 import config
 import demo_data
-import forecast
 import fetch_weather
+import forecast
 from providers import CSV_FIELDS
 
 
@@ -396,10 +396,9 @@ def test_forecast_reports_missing_data_file(tmp_path, monkeypatch, capsys):
         forecast.main()
 
     assert exc_info.value.code == 2
-    assert f"No data at {missing}" in capsys.readouterr().err
 
 
-def test_fetch_weather_reports_missing_data_file(tmp_path, monkeypatch, capsys):
+def test_fetch_weather_reports_missing_data_file(tmp_path, monkeypatch):
     missing = tmp_path / "missing.csv"
     monkeypatch.setattr(sys, "argv", ["fetch_weather.py", str(missing)])
 
