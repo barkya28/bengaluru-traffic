@@ -22,9 +22,9 @@ Usage:
 
 import argparse
 import csv
-from pathlib import Path
 import random
 from datetime import date, datetime, timedelta
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import config
