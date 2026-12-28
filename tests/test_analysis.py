@@ -10,6 +10,7 @@ import analyze
 import config
 import demo_data
 import forecast
+import fetch_weather
 from providers import CSV_FIELDS
 
 
@@ -403,7 +404,7 @@ def test_fetch_weather_reports_missing_data_file(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(sys, "argv", ["fetch_weather.py", str(missing)])
 
     with pytest.raises(SystemExit) as exc_info:
-        __import__("fetch_weather").main()
+        fetch_weather.main()
 
     assert exc_info.value.code == f"No data at {missing}. Run collector.py or demo_data.py first."
-    assert f"No data at {missing}" in capsys.readouterr().out
+    assert f"No data at {missing}" in capsys.readouterr().err
